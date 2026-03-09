@@ -96,37 +96,7 @@ jobs:
           "
 
       - name: Check for exposed secrets
-        run: |
-          python -c "
-          import os, re, sys
-          patterns = [
-              r'(?i)(api[_-]?key|secret|password|token)\s*[:=]\s*['\x22][a-zA-Z0-9]{16,}',
-              r'ghp_[a-zA-Z0-9]{36}',
-              r'sk-[a-zA-Z0-9]{32,}',
-              r'AIza[a-zA-Z0-9_-]{35}',
-          ]
-          violations = []
-          for root, dirs, files in os.walk('.'):
-              dirs[:] = [d for d in dirs if d not in {'.git', 'node_modules', '__pycache__', '.venv', '.secure'}]
-              for f in files:
-                  if not f.endswith(('.py', '.ts', '.js', '.json', '.yaml', '.yml', '.toml', '.md')):
-                      continue
-                  path = os.path.join(root, f)
-                  try:
-                      with open(path, 'r', encoding='utf-8', errors='ignore') as fh:
-                          content = fh.read()
-                      for p in patterns:
-                          if re.search(p, content):
-                              violations.append(f'{path}: matches {p[:30]}...')
-                  except Exception:
-                      pass
-          if violations:
-              print('EXPOSED SECRETS DETECTED:')
-              for v in violations[:10]:
-                  print(f'  - {v}')
-              sys.exit(1)
-          print('[OK] No exposed secrets found')
-          "
+        run: python scripts/scan_secrets.py .
 
   # ── Stage 4: Unit Tests ─────────────────────────────────────────
   test-kernel:

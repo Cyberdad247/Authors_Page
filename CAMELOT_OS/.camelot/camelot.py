@@ -17,6 +17,11 @@ Falls back to local implementations when kernel is unavailable.
 Usage:
     camelot exec "your directive here"
     camelot exec --write "Create an API route for users"
+    camelot exec --llm "Build a FastAPI auth module"
+    camelot ask "How do I deploy with Docker?"
+    camelot ask --provider gemini "Explain transformers"
+    camelot llm                       # List LLM providers
+    camelot quarantine status         # DefenseGrid quarantine
     camelot knights
     camelot history
     camelot stats
@@ -153,10 +158,12 @@ def _kv(key, value, indent=4):
 
 # ── Commands ─────────────────────────────────────────────────────────
 
-def cmd_exec(directive, write_files=False):
+def cmd_exec(directive, write_files=False, use_llm=False, llm_provider=None):
     """Execute a directive through the full pipeline."""
     kernel_mode = _bridge_available and bridge.is_available()
     mode_label = "KERNEL" if kernel_mode else "LOCAL"
+    if use_llm:
+        mode_label += "+LLM"
     _header(f"CAMELOT APEX OS [{mode_label}]", "=")
 
     # Stage 1: Anya compiles intent
@@ -250,6 +257,33 @@ def cmd_exec(directive, write_files=False):
                 result["output"] = warden.sanitize_llm_output(output_text, allow_code=True)
             except Exception as e:
                 _kv("Warden", f"Sanitization warning: {e}")
+
+    # LLM enhancement: send knight output + directive to LLM for enrichment
+    if use_llm and status == "success":
+        _section(">>", "LLM Enhancement...")
+        try:
+            from llm_router import chat as llm_chat
+            system_prompt = (
+                f"You are a Camelot OS knight assistant ({knight_name}). "
+                f"The user gave this directive: {directive}\n"
+                f"A template was generated. Enhance it with real, actionable content. "
+                f"Be concise and production-ready. Return only the improved output."
+            )
+            llm_messages = [
+                {"role": "system", "content": system_prompt},
+                {"role": "user", "content": result.get("output", "")},
+            ]
+            llm_result = llm_chat(llm_messages, provider=llm_provider)
+            if llm_result.get("content") and not llm_result.get("error"):
+                result["output"] = llm_result["content"]
+                _kv("LLM", f"{llm_result['provider']}/{llm_result['model']} "
+                     f"({llm_result['duration_ms']}ms)")
+            elif llm_result.get("error"):
+                _kv("LLM", f"Fallback to template ({llm_result['error'][:60]})")
+        except ImportError:
+            _kv("LLM", "llm_router not available")
+        except Exception as e:
+            _kv("LLM", f"Enhancement failed: {e}")
 
     # Output
     print("-" * 60)
@@ -668,6 +702,141 @@ def cmd_kernel(kernel_args):
     bridge.log_provenance("CLI/Excalibur", f"KERNEL_INTENT: {intent[:60]}", "ROUTED")
 
 
+def cmd_ask(prompt, provider=None, model=None):
+    """Ask an LLM directly through the router."""
+    _header("LLM QUERY")
+    try:
+        from llm_router import chat as llm_chat
+    except ImportError:
+        print("\n  LLM router not available (missing llm_router.py or httpx).\n")
+        return
+
+    if not prompt:
+        print("\n  Usage: camelot ask <question> [--provider gemini] [--model gpt-4o]\n")
+        return
+
+    system = ("You are a Camelot OS assistant. Be concise, direct, and helpful. "
+              "Respond in markdown format when appropriate.")
+    messages = [
+        {"role": "system", "content": system},
+        {"role": "user", "content": prompt},
+    ]
+
+    _section(">>", f"Routing to {'auto' if not provider else provider}...")
+    start = time.time()
+    result = llm_chat(messages, provider=provider, model=model)
+    elapsed = int((time.time() - start) * 1000)
+
+    if result.get("error"):
+        print(f"\n  Error: {result['error']}")
+        if result.get("fallback_errors"):
+            for err in result["fallback_errors"]:
+                print(f"    {err}")
+        print()
+        return
+
+    _kv("Provider", f"{result['provider']}/{result['model']}")
+    _kv("Tokens", f"{result['usage'].get('completion_tokens', '?')} ({elapsed}ms)")
+    print()
+    print("-" * 60)
+    print(result["content"])
+    print("-" * 60)
+
+    if result.get("fallback_errors"):
+        _section(">>", f"Fallback chain: {len(result['fallback_errors'])} providers skipped")
+
+    # Log
+    log_execution(prompt, "ASK", "LLM", 1, f"LLM/{result['provider']}",
+                  "success", result["content"][:500], elapsed)
+    print()
+
+
+def cmd_llm():
+    """List LLM provider status."""
+    _header("LLM PROVIDERS")
+    try:
+        from llm_router import list_available
+    except ImportError:
+        print("\n  LLM router not available.\n")
+        return
+
+    providers = list_available()
+    for p in providers:
+        status = p["status"]
+        if "ready" in status:
+            icon = "[+]"
+        elif status == "no_key":
+            icon = "[?]"
+        else:
+            icon = "[-]"
+        print(f"  {icon} {p['name']:12s} {status:20s} default: {p['default_model']}")
+        if p["models"]:
+            print(f"       models: {', '.join(str(m) for m in p['models'][:5])}")
+
+    ready = sum(1 for p in providers if "ready" in p["status"])
+    print(f"\n  {ready}/{len(providers)} providers ready")
+    print("  Set API keys via environment variables to enable more providers.")
+    print("  Example: export GOOGLE_API_KEY=... / export OPENAI_API_KEY=...\n")
+
+
+def cmd_quarantine(quarantine_args):
+    """Interface with DefenseGrid Quarantine."""
+    _header("DEFENSEGRID QUARANTINE")
+    quarantine_dir = os.path.expanduser("~/CAMELOT_DefenseGrid_Quarantine")
+
+    if not os.path.isdir(quarantine_dir):
+        print("\n  No quarantine directory found.\n")
+        return
+
+    action = quarantine_args[0] if quarantine_args else "status"
+
+    if action == "status":
+        # Read assessment
+        assessment = os.path.join(quarantine_dir, "organizer_review", "ASSESSMENT.txt")
+        if os.path.exists(assessment):
+            with open(assessment, "r", encoding="utf-8") as f:
+                print(f"\n{f.read()}")
+        else:
+            print("\n  No assessment file found.")
+
+        # Count items per category
+        for subdir in ["containment", "duplicates", "organizer_review", "temp_cleanup"]:
+            path = os.path.join(quarantine_dir, subdir)
+            if os.path.isdir(path):
+                count = sum(1 for _, _, files in os.walk(path) for _ in files)
+                print(f"  {subdir}: {count} items")
+        print()
+
+    elif action == "scan":
+        print("\n  Scanning quarantine contents...\n")
+        for root, dirs, files in os.walk(quarantine_dir):
+            for f in files:
+                filepath = os.path.join(root, f)
+                rel = os.path.relpath(filepath, quarantine_dir)
+                size = os.path.getsize(filepath)
+                risk = "HIGH" if any(ext in f.lower() for ext in
+                                     [".exe", ".key", ".pem", "login data",
+                                      "credentials", "token"]) else "LOW"
+                icon = "!!" if risk == "HIGH" else "  "
+                print(f"  {icon} [{risk:4s}] {rel} ({size:,}b)")
+        print()
+
+    elif action == "purge-temp":
+        rec_file = os.path.join(quarantine_dir, "organizer_review",
+                                "TEMP_CLEANUP_RECOMMENDATION.txt")
+        if os.path.exists(rec_file):
+            with open(rec_file, "r", encoding="utf-8") as f:
+                print(f"\n{f.read()}")
+        print("  [!] Run with --confirm to delete safe-to-delete items.")
+        print("  [!] This action is irreversible.\n")
+
+    else:
+        print("\n  Usage: camelot quarantine [status|scan|purge-temp]")
+        print("    status     -- Show assessment and item counts")
+        print("    scan       -- Scan all quarantined files with risk levels")
+        print("    purge-temp -- Show cleanup recommendations\n")
+
+
 # ── Main ─────────────────────────────────────────────────────────────
 
 def main():
@@ -682,6 +851,19 @@ def main():
     p_exec.add_argument("directive", help="The directive to execute")
     p_exec.add_argument("--write", action="store_true",
                         help="Write generated files to disk (Sir Forge)")
+    p_exec.add_argument("--llm", action="store_true",
+                        help="Enhance output with LLM (uses fallback chain)")
+    p_exec.add_argument("--provider", "-p", default=None,
+                        help="LLM provider (gemini, openai, ollama, grok, mistral)")
+
+    # ask (direct LLM query)
+    p_ask = sub.add_parser("ask", help="Ask LLM directly")
+    p_ask.add_argument("prompt", nargs="+", help="Your question")
+    p_ask.add_argument("--provider", "-p", default=None, help="LLM provider")
+    p_ask.add_argument("--model", "-m", default=None, help="Specific model")
+
+    # llm (list providers)
+    sub.add_parser("llm", help="List LLM providers and status")
 
     # knights
     sub.add_parser("knights", help="List available knights")
@@ -728,10 +910,20 @@ def main():
     p_kernel.add_argument("kernel_args", nargs="*", default=[],
                           help="Intent string to route through Excalibur")
 
+    # quarantine
+    p_quarantine = sub.add_parser("quarantine", help="DefenseGrid quarantine management")
+    p_quarantine.add_argument("quarantine_args", nargs="*", default=["status"],
+                              help="[status|scan|purge-temp]")
+
     args = parser.parse_args()
 
     if args.command == "exec":
-        cmd_exec(args.directive, write_files=args.write)
+        cmd_exec(args.directive, write_files=args.write,
+                 use_llm=args.llm, llm_provider=args.provider)
+    elif args.command == "ask":
+        cmd_ask(" ".join(args.prompt), provider=args.provider, model=args.model)
+    elif args.command == "llm":
+        cmd_llm()
     elif args.command == "knights":
         cmd_knights()
     elif args.command == "history":
@@ -754,6 +946,8 @@ def main():
         cmd_plan(args.plan_args)
     elif args.command == "kernel":
         cmd_kernel(args.kernel_args)
+    elif args.command == "quarantine":
+        cmd_quarantine(args.quarantine_args)
     else:
         parser.print_help()
 
