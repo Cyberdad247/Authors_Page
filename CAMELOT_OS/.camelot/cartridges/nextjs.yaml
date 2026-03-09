@@ -1,0 +1,14 @@
+name: Next.js 14+
+version: "1.0"
+domain: ENGINEERING
+patterns:
+  - app router (app/ directory)
+  - server components by default
+  - route handlers in app/api/
+  - server actions with "use server"
+  - metadata API for SEO
+conventions:
+  - TypeScript strict mode
+  - Tailwind CSS for styling
+  - Prisma for database
+  - NextAuth.js for authentication

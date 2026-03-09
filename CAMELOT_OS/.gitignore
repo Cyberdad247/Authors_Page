@@ -1,0 +1,58 @@
+# CAMELOT OS: GLOBAL ROOT GITIGNORE
+
+# 1. Credentials & Keys
+*_credentials
+*_creds.json
+*creds.json
+oauth_creds.json
+google_accounts.json
+mcp-oauth-tokens*.json
+.git-credentials
+.gitconfig
+.env
+.env.*
+!.env.example
+*.env
+.env.enc
+secrets.json
+*.key
+*.pem
+.modal.toml
+auth.json
+cap_sid
+
+# 2. Sensitive config (re-include non-secret cartridges)
+!01_KERNEL/config/cartridges.json
+
+# 3. Backups & Temps
+*.bak
+.antigravity_backups/
+temp/
+tmp/
+tmp_awesome_repo/
+
+# 4. Python / Node Runtime
+__pycache__/
+*.pyc
+node_modules/
+.next/
+dist/
+build/
+.pytest_cache/
+.venv/
+*.egg-info/
+target/
+
+# 5. OS / IDE / Tool artifacts
+*.log
+.cursor/
+.DS_Store
+Thumbs.db
+.vercel/
+.lmstudio-home-pointer
+
+# 6. CLI runtime data (keep source, exclude DB/logs)
+.camelot/ouroboros.db
+.camelot/logs/
+.camelot/__pycache__/
+.camelot/knights/__pycache__/

@@ -1,1 +1,46 @@
 .vercel
+
+# Credentials & secrets (NEVER commit)
+.modal.toml
+.git-credentials
+.gitconfig
+.gemini/oauth_creds.json
+.gemini/google_accounts.json
+.gemini/mcp-oauth-tokens*.json
+.gemini/installation_id
+.gemini/state.json
+.gemini/antigravity-browser-profile/
+.gemini/history/
+.gemini/tmp/
+.notebooklm-mcp-cli/chrome-profiles/
+.notebooklm-mcp-cli/profiles/
+.codex/auth.json
+.codex/cap_sid
+.codex/.sandbox-secrets/
+.codex/sessions/
+.codex/state_*.sqlite
+.codex/cache/
+.codex/log/
+.codex/tmp/
+.codex/history.jsonl
+.codex/models_cache.json
+.claude.json
+
+# Runtime data
+.camelot/ouroboros.db
+.camelot/logs/
+.camelot/__pycache__/
+.camelot/knights/__pycache__/
+
+# Quarantine (sensitive artifacts)
+CAMELOT_DefenseGrid_Quarantine/containment/credentials_and_tokens/
+CAMELOT_DefenseGrid_Quarantine/containment/extensions_and_keys/*.key
+CAMELOT_DefenseGrid_Quarantine/temp_cleanup/
+
+# OS / IDE
+__pycache__/
+*.pyc
+node_modules/
+.DS_Store
+Thumbs.db
+*.log

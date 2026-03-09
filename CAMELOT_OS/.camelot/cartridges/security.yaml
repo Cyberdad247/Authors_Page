@@ -1,0 +1,12 @@
+name: Security Best Practices
+version: "1.0"
+domain: SECURITY
+patterns:
+  - OWASP Top 10 compliance
+  - Zero trust architecture
+  - Defense in depth
+conventions:
+  - No secrets in code
+  - Input validation at boundaries
+  - Least privilege access
+  - Audit logging for sensitive operations

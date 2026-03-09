@@ -1,0 +1,13 @@
+name: Python API Development
+version: "1.0"
+domain: ENGINEERING
+patterns:
+  - FastAPI with async handlers
+  - Pydantic for validation
+  - SQLAlchemy for ORM
+  - Alembic for migrations
+conventions:
+  - Type hints everywhere
+  - Dependency injection
+  - pytest for testing
+  - ruff for linting
