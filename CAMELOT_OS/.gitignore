@@ -18,6 +18,12 @@ secrets.json
 *.key
 *.pem
 .modal.toml
+**/.modal.toml
+
+# Gemini chat sessions (may contain leaked tokens from conversations)
+**/.gemini/tmp/
+**/.gemini/history/
+**/.gemini/antigravity-browser-profile/
 auth.json
 cap_sid
 

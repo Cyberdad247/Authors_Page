@@ -37,6 +37,16 @@ CAMELOT_DefenseGrid_Quarantine/containment/credentials_and_tokens/
 CAMELOT_DefenseGrid_Quarantine/containment/extensions_and_keys/*.key
 CAMELOT_DefenseGrid_Quarantine/temp_cleanup/
 
+# Heavy toolchain directories (should never be in a repo)
+.cargo/
+.antigravity/
+.rustup/
+.venv/
+.cli-proxy-api/
+
+# Backup secrets
+CAMELOT_OS/.antigravity_backups/*secrets*
+
 # OS / IDE
 __pycache__/
 *.pyc
