@@ -43,6 +43,8 @@ CAMELOT_DefenseGrid_Quarantine/temp_cleanup/
 .rustup/
 .venv/
 .cli-proxy-api/
+Applications/
+CLIProxyAPI/
 
 # Backup secrets
 CAMELOT_OS/.antigravity_backups/*secrets*
