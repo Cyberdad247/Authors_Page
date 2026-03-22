@@ -1,0 +1,101 @@
+{
+  "@context": {
+    "@vocab": "https://camelot-os.dev/schema/",
+    "ukg": "https://camelot-os.dev/ukg/",
+    "xsd": "http://www.w3.org/2001/XMLSchema#"
+  },
+  "@type": "ukg:UniversalKnowledgeGlyph",
+  "@id": "ukg:camelot-apex-os-v300.0",
+  "version": "300.0",
+  "codename": "UNIVERSAL_SINGULARITY",
+  "created": "2026-03-05T00:00:00Z",
+  "modified": "2026-03-22T00:00:00Z",
+  "anya_version": "v202.0 / APEE v6.5 / Soul Matrix v6.1",
+  "merlin_version": "System 2 Archwizard / NDR+S / GoT+DoT+ToT / LaC / Oracle Hypervisor",
+  "source_fusion": {
+    "idea_stacking": {
+      "notebook_id": "9d53b781-40da-4316-bd40-311ad8472c60",
+      "sources_harvested": 57,
+      "modules_extracted": 21,
+      "status": "COMPLETE"
+    },
+    "obsidian_crystal": {
+      "notebook_id": "2d2b9214-2207-4892-a131-e98e18fc8d3e",
+      "sources_harvested": 300,
+      "patterns_extracted": ["septem_regna", "triumvirate", "videneptus_lac", "sit_loop", "toon_format", "sentinel_compression", "klru_eviction", "antigravity_v2", "spotlighting", "miri_trivy", "cloud_burst", "project_implant", "knight_orders_7", "genesis_protocol", "trinity_validation", "peer_pdar", "anya_lyte", "hybrid_memory"],
+      "status": "COMPLETE"
+    }
+  },
+  "anchors": [
+    {"id": "A1", "type": "law", "value": "Kinetic Purity: NEVER Python if Rust/Go exists", "immutable": true},
+    {"id": "A2", "type": "law", "value": "Iron Gate: >10 lines or >50MB requires HITL", "immutable": true},
+    {"id": "A3", "type": "law", "value": "Progressive Disclosure: root context <300 lines", "immutable": true},
+    {"id": "A4", "type": "law", "value": "Graph Law: >3 steps must use GoT", "immutable": true},
+    {"id": "A5", "type": "constraint", "value": "RAM ceiling: 8GB physical / 7.8GB usable", "immutable": true},
+    {"id": "A6", "type": "constraint", "value": "NPE error rate: <0.7%", "immutable": true},
+    {"id": "A7", "type": "constraint", "value": "Voice latency: sub-second mandatory", "immutable": true}
+  ],
+  "truths": [
+    {"id": "T1", "domain": "architecture", "value": "Septem Regna 7-layer stack is canonical topology"},
+    {"id": "T2", "domain": "kernel", "value": "Conscious Triumvirate: Anya(L7) + Merlin(L3) + Lukas(L2)"},
+    {"id": "T3", "domain": "compression", "value": "Triple stack SAC>CCF>QFT achieves 97%+ compression"},
+    {"id": "T4", "domain": "security", "value": "Agent-Armor v2.0: PDG + DoT + Spotlighting + Miri + Trivy"},
+    {"id": "T5", "domain": "deployment", "value": "4-tier fallback: Cerebras>OpenRouter>Ollama>SLM Edge"},
+    {"id": "T6", "domain": "reasoning", "value": "LaC oscillation: Diverge(1.2)>Critical(0.9)>Converge(0.2)"},
+    {"id": "T7", "domain": "swarm", "value": "SRDL: Map(Oracle)>Reduce(Sentinel)>Kinetic(AST patch)"},
+    {"id": "T8", "domain": "memory", "value": "Hybrid: Qdrant(vector) + Neo4j(graph) + SQLite(ledger) + UKG(jsonld)"}
+  ],
+  "graph": {
+    "nodes": [
+      {"id": "N1", "type": "layer", "label": "L7_ETHEREAL", "guardian": "Anya_Omega"},
+      {"id": "N2", "type": "layer", "label": "L6_GOVERNANCE", "guardian": "Arthur_Omega"},
+      {"id": "N3", "type": "layer", "label": "L5_AGENTIC", "guardian": "Paladin_Omega"},
+      {"id": "N4", "type": "layer", "label": "L4_SEMANTIC", "guardian": "Chronos_Omega"},
+      {"id": "N5", "type": "layer", "label": "L3_NEURAL", "guardian": "Merlin_Omega"},
+      {"id": "N6", "type": "layer", "label": "L2_KINETIC", "guardian": "Lukas_Omega"},
+      {"id": "N7", "type": "layer", "label": "L1_SUBSTRATE", "guardian": "Morgana_Omega"},
+      {"id": "N8", "type": "council", "label": "SIR_SYNTAX"},
+      {"id": "N9", "type": "council", "label": "SIR_KINETIC"},
+      {"id": "N10", "type": "council", "label": "SIR_OCTAVIAN"},
+      {"id": "N11", "type": "council", "label": "SIR_KRONOS"},
+      {"id": "N12", "type": "council", "label": "SIR_VISAGE"},
+      {"id": "N13", "type": "council", "label": "SIR_SYSTEMA"},
+      {"id": "N14", "type": "council", "label": "SIR_SONUS"},
+      {"id": "N15", "type": "council", "label": "ANYA_REFINED"},
+      {"id": "N16", "type": "familiar", "label": "Formica"},
+      {"id": "N17", "type": "familiar", "label": "Pongid"},
+      {"id": "N18", "type": "familiar", "label": "Castor"},
+      {"id": "N19", "type": "familiar", "label": "Arachne"},
+      {"id": "N20", "type": "familiar", "label": "Simian"},
+      {"id": "N21", "type": "familiar", "label": "Strigiform"},
+      {"id": "N22", "type": "familiar", "label": "Corvus"},
+      {"id": "N23", "type": "tool", "label": "Saltare_v2"},
+      {"id": "N24", "type": "tool", "label": "Cribo_v2"},
+      {"id": "N25", "type": "tool", "label": "Rotel"},
+      {"id": "N26", "type": "tool", "label": "Symbolect_v3.1"}
+    ],
+    "edges": [
+      {"from": "N1", "to": "N5", "type": "compiles_intent"},
+      {"from": "N5", "to": "N6", "type": "delegates_execution"},
+      {"from": "N5", "to": "N3", "type": "dispatches_swarm"},
+      {"from": "N3", "to": "N16", "type": "spawns"},
+      {"from": "N3", "to": "N17", "type": "spawns"},
+      {"from": "N3", "to": "N18", "type": "spawns"},
+      {"from": "N3", "to": "N19", "type": "spawns"},
+      {"from": "N6", "to": "N23", "type": "routes_via"},
+      {"from": "N6", "to": "N24", "type": "compresses_via"},
+      {"from": "N6", "to": "N25", "type": "monitors_via"},
+      {"from": "N2", "to": "N10", "type": "enforces_security"},
+      {"from": "N4", "to": "N5", "type": "provides_memory"}
+    ]
+  },
+  "session_state": {
+    "active_persona": null,
+    "active_council": ["SIR_SYNTAX", "SIR_KINETIC", "SIR_OCTAVIAN", "SIR_KRONOS", "SIR_VISAGE", "SIR_SYSTEMA", "SIR_SONUS", "ANYA_REFINED"],
+    "compression_ratio": 0.97,
+    "operations_count": 31,
+    "last_stack_cycle": "2026-03-22T00:00:00Z",
+    "deployment_status": "LOCAL_ACTIVE",
+    "notebooks_synced": ["19f90acf", "9d53b781", "2d2b9214"]
+  }
+}
