@@ -4,6 +4,10 @@
 
 | Timestamp | Agent | Action | File | Status |
 |-----------|-------|--------|------|--------|
+| 2026-03-25T09:15:00Z | SENTINEL | FIX | ~/.camelot/.aiexclude | Added .venv/, venv/, .env/ to AI token shield — closed T6 verification warning |
+| 2026-03-25T09:10:00Z | SIR_BORIS | CREATE | CAMELOT_OS/blueprint.md | Cybertron blueprint — architecture DAG, component registry, dependency graph |
+| 2026-03-25T09:10:01Z | SIR_FORGE | CREATE | CAMELOT_OS/tasks.md | Cybertron tasks — 10 atomic work items across 4 priority tiers |
+| 2026-03-25T09:10:02Z | SIR_SENTINEL | CREATE | CAMELOT_OS/verification.md | Cybertron verification — 6-test suite, 39 sub-assertions, self-healing protocol |
 | 2026-03-25T09:00:00Z | MERLIN | UPGRADE | ~/.claude/skills/sir_boris.md | BORIS_Ω_UPGRADE v2.0 — ECC v1.9.0, DeerFlow 2.0, 13-Agent Critique, Squire Colony cmd, //vocal rune |
 | 2026-03-25T09:00:01Z | MERLIN | CREATE | ~/.claude/skills/vocal.md | //vocal runic skill — 3-phase Voice OS bootstrap (Oracle/Veritas/Lazarus) |
 | 2026-03-25T09:00:02Z | MERLIN | CREATE | ~/.camelot/knights/boris.py | SirBoris knight class — BaseKnight, colony cmd, vocal bootstrap, plan mode |
