@@ -1,3 +1,13 @@
+| 2026-03-25T09:00:00.000000 | MERLIN_Ω | BORIS_Ω_UPGRADE: Sir Boris v1.0 -> v2.0 God-Tier Sovereign Enhancement | SUCCESS |
+|   └─ HARNESS: ECC v1.9.0 (AST-Aware Plan Mode + 13-Agent Antagonistic Critique) | RADIANT |
+|   └─ SANDBOX: DeerFlow 2.0 (Docker-isolated sub-agent execution) | RADIANT |
+|   └─ PIV_LOOP: Vercel E2E Self-Healing (Playwright headless + recursive debug) | SEALED |
+|   └─ COLONY_CMD: Squire Colony command authority bound (8 Nano-Knights) | RADIANT |
+|   └─ RUNE: //vocal bound — 3-phase Voice OS bootstrap (Oracle/Veritas/Lazarus) | SEALED |
+|   └─ SKILL: ~/.claude/skills/sir_boris.md upgraded to v2.0 | SUCCESS |
+|   └─ SKILL: ~/.claude/skills/vocal.md created (//vocal runic handler) | SUCCESS |
+|   └─ KNIGHT: ~/.camelot/knights/boris.py created (SirBoris class) | SUCCESS |
+|   └─ UKG: Graph bumped to v300.3 — N49 enriched with upgrade metadata | RADIANT |
 | 2026-03-25T03:30:00.000000 | SIR_BORIS | SQUIRE_COLONY_DEPLOYED: Full 8-Squire Nano-Knight Colony v1.0.0 | SUCCESS |
 |   └─ CREATE: squires/ — 15 files, colony.py orchestrator, local/ + cloud/ + bridge/ modules | RADIANT |
 |   └─ SQUIRE_INDEX: 66,304 files scanned, 5,365MB total, 1,440 regenerable dirs, 50 ghost files | SEALED |

@@ -6,10 +6,10 @@
   },
   "@type": "ukg:UniversalKnowledgeGlyph",
   "@id": "ukg:camelot-apex-os-v300.0",
-  "version": "300.2",
+  "version": "300.3",
   "codename": "UNIVERSAL_SINGULARITY",
   "created": "2026-03-05T00:00:00Z",
-  "modified": "2026-03-25T03:50:00Z",
+  "modified": "2026-03-25T09:00:00Z",
   "anya_version": "v202.0 / APEE v6.5 / Soul Matrix v6.1",
   "merlin_version": "System 2 Archwizard / NDR+S / GoT+DoT+ToT / LaC / Oracle Hypervisor",
   "source_fusion": {
@@ -95,7 +95,7 @@
       {"id": "N46", "type": "squire", "label": "SQUIRE_SENTINEL", "codename": "The_Safety", "tech": "antigravity_backup", "layer": "L6_governance"},
       {"id": "N47", "type": "squire", "label": "SQUIRE_MASON", "codename": "The_Optimizer", "tech": "symbolect_UKG", "layer": "L4_semantic"},
       {"id": "N48", "type": "bridge", "label": "Modal_Bridge", "app": "excalibur-brain", "url": "cyberdad247--excalibur-brain-bridge.modal.run", "gpu": "T4"},
-      {"id": "N49", "type": "knight", "label": "SIR_BORIS", "codename": "The_Polyglot_Architect", "layer": "L5_Agentic", "rune": "//vocal"},
+      {"id": "N49", "type": "knight", "label": "SIR_BORIS", "codename": "The_Polyglot_Architect", "layer": "L5_Agentic", "rune": "//vocal", "version": "2.0", "upgrade": "BORIS_OMEGA_UPGRADE", "harnesses": ["ECC_v1.9.0", "DeerFlow_2.0", "Vercel_E2E"], "mpi": {"openness": 0.95, "conscientiousness": 1.00, "neuroticism": 0.01}, "critique_agents": 13},
       {"id": "N50", "type": "proxy", "label": "CLIProxyAPI", "port": 8080, "models": 29, "status": "ONLINE"}
     ],
     "edges": [

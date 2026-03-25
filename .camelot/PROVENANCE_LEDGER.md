@@ -4,6 +4,10 @@
 
 | Timestamp | Agent | Action | File | Status |
 |-----------|-------|--------|------|--------|
+| 2026-03-25T09:00:00Z | MERLIN | UPGRADE | ~/.claude/skills/sir_boris.md | BORIS_Ω_UPGRADE v2.0 — ECC v1.9.0, DeerFlow 2.0, 13-Agent Critique, Squire Colony cmd, //vocal rune |
+| 2026-03-25T09:00:01Z | MERLIN | CREATE | ~/.claude/skills/vocal.md | //vocal runic skill — 3-phase Voice OS bootstrap (Oracle/Veritas/Lazarus) |
+| 2026-03-25T09:00:02Z | MERLIN | CREATE | ~/.camelot/knights/boris.py | SirBoris knight class — BaseKnight, colony cmd, vocal bootstrap, plan mode |
+| 2026-03-25T09:00:03Z | CHRONOS | SYNC | ~/.camelot/memory/ukg_graph.jsonld | UKG v300.3 — N49 enriched with upgrade metadata, harnesses, MPI, critique_agents |
 | 2026-03-25T03:30:00Z | SIR_BORIS | CREATE | CAMELOT_OS/squires/ | Squire Colony v1.0.0 — 8 Nano-Knights deployed (INDEX,GHOST,VECTOR,SWEEP,SCAN,JUDGE,SENTINEL,MASON) |
 | 2026-03-25T03:30:01Z | SIR_BORIS | DEPLOY | Modal:excalibur-brain | Bridge FastAPI gate + SovereignInference GPU class — cyberdad247--excalibur-brain-bridge.modal.run |
 | 2026-03-25T03:30:02Z | LUKAS | INSTALL | pip:modal,psutil,sortedcontainers | Colony dependencies installed (modal 1.3.5, psutil, sortedcontainers) |
