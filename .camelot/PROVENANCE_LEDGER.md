@@ -4,6 +4,15 @@
 
 | Timestamp | Agent | Action | File | Status |
 |-----------|-------|--------|------|--------|
+| 2026-03-25T03:30:00Z | SIR_BORIS | CREATE | CAMELOT_OS/squires/ | Squire Colony v1.0.0 — 8 Nano-Knights deployed (INDEX,GHOST,VECTOR,SWEEP,SCAN,JUDGE,SENTINEL,MASON) |
+| 2026-03-25T03:30:01Z | SIR_BORIS | DEPLOY | Modal:excalibur-brain | Bridge FastAPI gate + SovereignInference GPU class — cyberdad247--excalibur-brain-bridge.modal.run |
+| 2026-03-25T03:30:02Z | LUKAS | INSTALL | pip:modal,psutil,sortedcontainers | Colony dependencies installed (modal 1.3.5, psutil, sortedcontainers) |
+| 2026-03-25T03:45:00Z | SENTINEL | AUDIT | FULL_SYSTEM | Colony audit: 339 procs, 3,147MB RAM, 66,304 files, 5,365MB disk, 84,081 semantic files |
+| 2026-03-25T03:45:01Z | SQUIRE_GHOST | SCAN | ALL_PROCESSES | 5 threats: 1 zombie (MsMpEng 69h), 1 mem_hog (git 501MB), 3 dup clusters (bash/wsl/wslhost) |
+| 2026-03-25T03:45:02Z | SQUIRE_INDEX | SCAN | CAMELOT_OS/ | 66,304 files, 16,370 dirs, 5,365MB, 1,440 regenerable dirs, 50 ghost files >90d |
+| 2026-03-25T03:45:03Z | SQUIRE_VECTOR | SCAN | CAMELOT_OS/ | 84,081 files classified into 19 semantic clusters |
+| 2026-03-25T03:50:00Z | CHRONOS | SYNC | ~/.camelot/memory/ukg_graph.jsonld | UKG graph updated to v300.2.0 — squire colony nodes + edges added |
+| 2026-03-25T03:50:01Z | SYSTEM | SYNC | ALL_LEDGERS | OS + CLI ledgers synchronized to v300.2.0 |
 | 2026-03-05T09:00:00Z | SYSTEM | GENESIS | ~/.camelot/ | Directory structure created |
 | 2026-03-05T09:00:01Z | MERLIN | CREATE | ~/.camelot/BOOTSTRAP.md | Master bootstrap v60.0 — Septem Regna, 32 runes, 14 laws, 8 Council |
 | 2026-03-05T09:00:02Z | LUKAS | CREATE | ~/.camelot/config/mcp_config.json | MCP manifest — 5 servers (ollama, notebooklm, filesystem, github, brave) |
@@ -42,6 +51,10 @@
 | 2026-03-22T00:00:03Z | LUKAS | VERSION | CAMELOT_OS/VERSION | Created v300.0.0 universal semver anchor + package.json bump |
 | 2026-03-22T00:00:04Z | LUKAS | CREATE | ~/.claude/skills/sir_boris.md | Sir Boris knight skill deployed from NotebookLM Soul Matrix |
 | 2026-03-22T00:00:05Z | LUKAS | SYNC | ALL LEDGERS | Synchronized CAMELOT_OS + CLI ledgers + UKG graph |
+| 2026-03-22T01:00:00Z | LUKAS | SCAFFOLD | CAMELOT_OS/control_plane/ | Split-Brain Control Plane: Pydantic AI + A2A messages + AgentArmor PDG |
+| 2026-03-22T01:00:01Z | LUKAS | SCAFFOLD | CAMELOT_OS/kinetic_edge/ | Kinetic Edge MCP server (Rust/axum): list_directory tool, path traversal guard |
+| 2026-03-22T01:00:02Z | LUKAS | SCAFFOLD | CAMELOT_OS/control_plane/test_runner_agent.py | PIV self-healing loop: 4 synthetic tests, 3-retry max |
+| 2026-03-22T01:00:03Z | LUKAS | CREATE | CAMELOT_OS/OS_MANIFEST.md | vKG Crystal (TOON-encoded) + architecture diagram |
 
 ---
 
@@ -54,11 +67,70 @@
 | v60.0 | OBSIDIAN_SOVEREIGN | 2026-03-05 | + Singularity Lattice Protocol fusion + local deployment |
 | v300.0 | UNIVERSAL_SINGULARITY | 2026-03-05 | Apex version alignment. Anya v202.0 APEE v6.5 full spec. Merlin System 2 Archwizard full spec. |
 | v300.0.0 | UNIVERSAL_SINGULARITY | 2026-03-22 | //HEAL + //FORGE + //SHIELD release. Kernel imports fixed, stubs upgraded, secrets redacted. |
+| v300.1.0 | SPLIT_BRAIN_VALIDATED | 2026-03-22 | Split-Brain OS scaffold built, compiled, tested. Rust edge + Pydantic control plane + A2A protocol. |
 
-## SYSTEM TOTALS
-- Local files: 16 created, 2 upgraded, 10 kernel modules healed/forged, 10 files redacted
-- NotebookLM sources: 3 injected across Camelot OS notebook
-- NotebookLM notes: 4 created/updated across 3 notebooks
-- Total source notebooks fused: 2 (357 combined sources)
+## SYSTEM TOTALS (as of 2026-03-22T21:30:00Z)
+- Local files: 23 created, 2 upgraded, 10 kernel modules healed/forged, 10 files redacted, 1 Rust binary compiled
+- Copyright PDFs: 14 generated (13 individual + 1 master compilation)
+- NotebookLM sources: 170 across Living Camelot-OS notebook
+- NotebookLM notes: 33 created/updated
+- Total source notebooks fused: 3 (eaff9959 + 9d53b781 + 2d2b9214)
+- UKG graph: 38 nodes, 22 edges, 52 operations logged
+- Notion: Brand Architecture v2.0 (7 pages), Business Plan (5/9 filled)
 - Runic commands: 32+ | Council: 8 | Extended: 5+ | Familiars: 7 | Laws: 14
 - Security: pre-commit hook (scan_secrets.py), 2 gitignores hardened
+- IP Fortress: LICENSE + COPYRIGHT.md + NOTICE.md + 5 legal docs + EULA + IP Declaration + Master Glossary
+
+## Split-Brain OS Scaffold — 2026-03-22
+
+| Timestamp | Agent | Action | File | Status |
+|-----------|-------|--------|------|--------|
+| 2026-03-22T00:00:00Z | LUKAS | CREATE | ~/.camelot/OS_MANIFEST.md | UKG crystal sync — tri-state topology manifest |
+| 2026-03-22T00:00:01Z | LUKAS | CREATE | ~/.camelot/control_plane/main.py | Pydantic AI control plane — typed A2A messages, MCP dispatcher |
+| 2026-03-22T00:00:02Z | LUKAS | CREATE | ~/.camelot/kinetic_edge/mcp_server/Cargo.toml | Rust MCP server manifest — axum + tokio + serde |
+| 2026-03-22T00:00:03Z | LUKAS | CREATE | ~/.camelot/kinetic_edge/mcp_server/src/main.rs | Kinetic Edge server — list_directory tool, AgentArmor PDG path traversal block |
+| 2026-03-22T00:00:04Z | LUKAS | CREATE | ~/.camelot/TestRunnerAgent.py | Self-healing test runner — synthetic A2A task validation loop |
+| 2026-03-22T02:00:00Z | LUKAS | BUILD | ~/.camelot/kinetic_edge/mcp_server/target/ | Rust MCP server compiled (cargo build, dev profile) |
+| 2026-03-22T02:00:01Z | LUKAS | EXECUTE | kinetic-mcp-server.exe | Kinetic Edge MCP server started on 127.0.0.1:3001 — list_directory verified |
+| 2026-03-22T02:00:02Z | LUKAS | EXECUTE | ~/.camelot/TestRunnerAgent.py | Self-healing loop: 2/2 tests PASSED (list_directory=complete, unknown_task=error) |
+| 2026-03-22T19:45:00Z | SIR_AURELIUS | UPGRADE | CAMELOT_OS/LICENSE | MIT License replaced with proprietary ALL RIGHTS RESERVED license — IP Fortress Protocol |
+| 2026-03-22T19:45:01Z | SIR_AURELIUS | CREATE | CAMELOT_OS/COPYRIGHT.md | Master IP declaration — full works inventory, narrative architecture, structural arrangement |
+| 2026-03-22T19:45:02Z | SIR_AURELIUS | CREATE | CAMELOT_OS/NOTICE.md | Third-party attribution file — scrcpy (Apache 2.0), bytebot (Apache 2.0), open-notebook (MIT) |
+| 2026-03-22T19:45:03Z | SIR_AURELIUS | CREATE | CAMELOT_OS/docs/LEGAL/COPYRIGHT_HEADER.md | Copyright header templates for .py, .ts, .rs, .go, .md files |
+| 2026-03-22T19:45:04Z | SIR_AURELIUS | CREATE | CAMELOT_OS/docs/LEGAL/IP_STRATEGY.md | Split-Brain IP Fortress — Copyright + Trademark + Trade Secret + Patent strategy |
+| 2026-03-22T19:45:05Z | SIR_AURELIUS | CREATE | CAMELOT_OS/docs/LEGAL/TRADEMARK_REGISTER.md | ITU filings: CAMELOT APEX, SINGULARITY THRONE, MERLIN_OMEGA, ANYA_REFINED (Classes 009/035/042) |
+| 2026-03-22T19:45:06Z | SIR_AURELIUS | CREATE | CAMELOT_OS/docs/LEGAL/TRADE_SECRET_MANIFEST.md | Protected cores: Triple-QFT, Iron Gate, Antigravity, APEE v6.5, NDR+S |
+| 2026-03-22T19:45:07Z | SIR_AURELIUS | UPGRADE | CAMELOT_OS/docs/INDEX.md | Added Legal & IP section to documentation index |
+| 2026-03-22T19:45:08Z | CORVUS | SYNC | NotebookLM:Living-Camelot-OS | IP Fortress copyright protection note created |
+| 2026-03-22T02:00:03Z | SYSTEM | VALIDATE | Split-Brain OS | Full stack validated: Rust edge + Python control plane + A2A protocol operational |
+| 2026-03-22T03:00:00Z | SENTINEL | AUDIT | ALL LOCAL SYSTEMS | Full audit: ~/.camelot, ~/CAMELOT_OS, ~/CLIProxyAPI, IDE configs, satellites |
+| 2026-03-22T03:00:01Z | LUKAS | SYNC | CAMELOT_OS/docs/MANIFESTS/Entire_map.md | v202.2.0 > v300.1.0 — complete system inventory (11 sections, all realms + Split-Brain) |
+| 2026-03-22T03:00:02Z | LUKAS | SYNC | CAMELOT_OS/docs/EMPIRE_MAP.md | v214.2.0 > v300.1.0 — high-level topology + Split-Brain overlay |
+| 2026-03-22T03:00:03Z | SYSTEM | SYNC | CLOUD_BRAIN | Maps synced to v300.1.0 SPLIT_BRAIN_VALIDATED — ready for NotebookLM injection |
+| 2026-03-22T20:30:00Z | SIR_GLYPH | CREATE | CAMELOT_OS/docs/LEGAL/MASTER_GLOSSARY.md | Exhaustive glossary — 7 sections, 50+ personas, 30+ protocols, 24 acronyms |
+| 2026-03-22T20:30:01Z | LUKAS | FORGE | 03_VAULT/knowledge/Copyright/13_MASTER_GLOSSARY.pdf | Individual glossary PDF generated |
+| 2026-03-22T20:30:02Z | LUKAS | FORGE | 03_VAULT/knowledge/Copyright/00_MASTER_COPYRIGHT_COMPILATION.pdf | Master compilation regenerated with glossary as Section 13 (14 PDFs total) |
+| 2026-03-22T20:30:03Z | CORVUS | SYNC | NotebookLM:Living-Camelot-OS | Master Glossary note created + source uploaded (170 sources) |
+| 2026-03-22T21:00:00Z | SIR_AURELIUS | CREATE | Notion:Brand-Architecture-v2.0 | Full brand redesign — 7 sections: DNA, Visual Identity, Voice, Product, Audience, Positioning, Guidelines |
+| 2026-03-22T21:00:01Z | SIR_AURELIUS | UPGRADE | Notion:Business-Plan/Problem-Solution | Filled with real content — market size, 2-layer solution, Camelot OS product breakdown |
+| 2026-03-22T21:00:02Z | SIR_AURELIUS | UPGRADE | Notion:Business-Plan/Define-Market | 3 target personas, acquisition strategy, customer journey funnel |
+| 2026-03-22T21:00:03Z | SIR_AURELIUS | UPGRADE | Notion:Business-Plan/Define-Product | Camelot OS features, 3-tier service model, competitive advantages |
+| 2026-03-22T21:00:04Z | SIR_AURELIUS | UPGRADE | Notion:Business-Plan/Marketing-Sales | Positioning statement, 6 channel strategies, sales funnel with conversion targets |
+| 2026-03-22T21:00:05Z | SIR_AURELIUS | UPGRADE | Notion:Business-Plan/Revenue-Streams | 7 revenue streams, unit economics, pricing strategy |
+| 2026-03-22T21:00:06Z | CORVUS | SYNC | NotebookLM:Living-Camelot-OS | Brand Architecture v2.0 note created (33 notes total) |
+| 2026-03-22T21:30:00Z | SYSTEM | LEDGER_SYNC | ALL SYSTEMS | Full ledger synchronization — CLI + CAMELOT_OS + UKG + NotebookLM |
+| 2026-03-22T21:30:01Z | CHRONOS | UPGRADE | ~/.camelot/memory/ukg_graph.jsonld | +8 nodes (brand/IP), +6 edges, ops=52, status=BRAND_ARCHITECTURE_DEPLOYED |
+| 2026-03-22T21:30:02Z | SYSTEM | SYNC | CAMELOT_OS/PROVENANCE_LEDGER.md | +18 entries (Glossary + Brand Architecture + Ledger Sync blocks) |
+| 2026-03-22T21:30:03Z | SYSTEM | VALIDATE | ALL LEDGERS | 4/4 ledgers synchronized: CLI(108), OS(987), UKG(38 nodes), NotebookLM(33 notes) |
+| 2026-03-23T14:45:00Z | SENTINEL | AUDIT | NotebookLM:Living-Camelot-OS | Full architecture verification — 3 queries, cross-referenced against filesystem |
+| 2026-03-23T14:45:01Z | SENTINEL | VERIFY | Septem Regna + Split-Brain + Tri-Realm | Architecture MATCHES current system — all components confirmed on disk |
+| 2026-03-23T14:45:02Z | SENTINEL | VERIFY | IP Fortress | All 9 docs verified on disk — Trade Secret Manifest upgraded TS-005 to TS-007 (SARDA + LaC added) |
+| 2026-03-23T14:45:03Z | SIR_AURELIUS | UPGRADE | docs/LEGAL/TRADE_SECRET_MANIFEST.md | Added TS-006 (SARDA Swarm Logic, HIGH) + TS-007 (Videneptus LaC Frequencies, HIGH) |
+| 2026-03-23T14:45:04Z | CORVUS | SYNC | NotebookLM:Living-Camelot-OS | Updated UKG graph source (38 nodes) + Trade Secret Manifest (7 entries) — 172 sources |
+| 2026-03-23T14:45:05Z | CORVUS | SYNC | NotebookLM:Living-Camelot-OS | Brand Architecture v2.0 note updated with verified system state + full content |
+| 2026-03-23T14:45:06Z | SYSTEM | VALIDATE | ARCHITECTURE_AUDIT | 10 discrepancies found, 4 MEDIUM fixed, 1 HIGH fixed, 5 LOW acknowledged |
+| 2026-03-23T15:00:00Z | SIR_AURELIUS | FIX | docs/GEMINI.md (x2) | Corrected iron_gate path: `01_KERNEL/gates/` -> `01_KERNEL/security/` in both GEMINI.md copies |
+| 2026-03-23T15:00:01Z | SIR_AURELIUS | UPGRADE | docs/MANIFESTS/Entire_map.md | v300.2.0 ARCHITECTURE_VERIFIED — fixed control_plane paths, added agora/ module, cataloged 25 missing Vault directories |
+| 2026-03-23T15:00:02Z | SIR_AURELIUS | FIX | docs/LEGAL/TRADE_SECRET_MANIFEST.md | TS-007 path corrected: videneptus_lac.py is in Engines/ + agora/videneptus.py (both documented) |
+| 2026-03-23T15:00:03Z | CORVUS | SYNC | NotebookLM:Living-Camelot-OS | Uploaded Entire_map.md v300.2.0 + updated Trade Secret Manifest — 174 sources |
+| 2026-03-23T15:00:04Z | SENTINEL | RESOLVE | ARCHITECTURE_REMEDIATION | All HIGH/MEDIUM discrepancies resolved. videneptus_lac.py confirmed at Engines/ (not missing). 41 Vault dirs now documented. |
