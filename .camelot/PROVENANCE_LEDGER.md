@@ -4,6 +4,16 @@
 
 | Timestamp | Agent | Action | File | Status |
 |-----------|-------|--------|------|--------|
+| 2026-03-26T12:00:00Z | SONUS | CREATE | 01_KERNEL/agora/swarms/piper_tts.py | Piper TTS engine — HuggingFace voice models, streaming, podcast interface |
+| 2026-03-26T12:00:00Z | SONUS | CREATE | 01_KERNEL/forge/scripts/setup_piper.py | Piper setup — auto-downloads rhasspy/piper-voices from HuggingFace |
+| 2026-03-26T12:00:00Z | SONUS | EDIT | 01_KERNEL/agora/swarms/voice_swarm.py | Agent Echo now supports Piper via CAMELOT_TTS_ENGINE env var |
+| 2026-03-26T12:00:00Z | SONUS | EDIT | 03_VAULT/.../tts_engine_selector.py | Registered "piper" engine in podcast TTS selector |
+| 2026-03-26T12:00:00Z | SONUS | EDIT | ~/.camelot/skills/VOICE.md | Added Mode C (Piper TTS + HuggingFace) to voice skill spec |
+| 2026-03-26T11:50:00Z | TASHA | CREATE | Portfolio/infra/modal_tasha_gateway.py | Modal deployment — LiteLLM proxy, 24/7, min_containers=1 |
+| 2026-03-26T11:50:00Z | TASHA | EDIT | Portfolio/infra/litellm/config.yaml | Secured master_key via env var, upgraded to gemini-2.5-flash |
+| 2026-03-25T09:30:00Z | KINETIC | PURGE | 02_FORGE/kinetic/*/target | Cargo clean — 4 Rust target dirs purged (~201MB recovered) |
+| 2026-03-25T09:25:00Z | SENTINEL | EDIT | ~/.claude.json, ~/.codex/config.json | MCP dedup — removed duplicate notebooklm-mcp, standardized ollama-mcp + OLLAMA_HOST |
+| 2026-03-25T09:20:00Z | WARDEN | PURGE | CAMELOT_DefenseGrid_Quarantine/ | Quarantine audit — ~330MB purged (browser creds, SSH key, unsigned bins, VSIX) |
 | 2026-03-25T09:15:00Z | SENTINEL | FIX | ~/.camelot/.aiexclude | Added .venv/, venv/, .env/ to AI token shield — closed T6 verification warning |
 | 2026-03-25T09:10:00Z | SIR_BORIS | CREATE | CAMELOT_OS/blueprint.md | Cybertron blueprint — architecture DAG, component registry, dependency graph |
 | 2026-03-25T09:10:01Z | SIR_FORGE | CREATE | CAMELOT_OS/tasks.md | Cybertron tasks — 10 atomic work items across 4 priority tiers |
